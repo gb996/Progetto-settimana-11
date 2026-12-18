@@ -1,29 +1,25 @@
-import { Nav } from 'react-bootstrap';
-import { Link, NavLink } from 'react-router';
-import { FaHeart, FaHome, FaSpotify } from 'react-icons/fa';
+import Logo from './Logo';
+import MainNav from './MainNav';
 import SearchForm from './SearchForm';
+import ThemeToggle from './ThemeToggle';
+import DiscoverCard from './DiscoverCard';
+import ChristmasCard from './ChristmasCard';
 
 const Sidebar = () => {
 	return (
 		<aside className='sticky-top d-flex flex-column gap-2'>
-			<div className='bg-dark rounded-3 p-3'>
-				<Link to='/' className='d-flex align-items-center gap-2 text-white text-decoration-none fs-4 fw-bold mb-3'>
-					<FaSpotify className='text-success' />
-					Spotify Clone
-				</Link>
-				{/* NavLink aggiunge da solo la classe active alla voce della pagina aperta */}
-				<Nav className='flex-column'>
-					<Nav.Link as={NavLink} to='/' end className='d-flex align-items-center gap-3 px-0 fw-bold'>
-						<FaHome /> Home
-					</Nav.Link>
-					<Nav.Link as={NavLink} to='/preferiti' className='d-flex align-items-center gap-3 px-0 fw-bold'>
-						<FaHeart /> Preferiti
-					</Nav.Link>
-				</Nav>
+			<div className='bg-body-tertiary rounded-3 p-3'>
+				<div className='d-flex justify-content-between align-items-center mb-3'>
+					<Logo />
+					<ThemeToggle />
+				</div>
+				<MainNav className='flex-column' />
 			</div>
-			<div className='bg-dark rounded-3 p-3'>
+			<div className='bg-body-tertiary rounded-3 p-3'>
 				<SearchForm />
 			</div>
+			<ChristmasCard />
+			<DiscoverCard />
 		</aside>
 	);
 };

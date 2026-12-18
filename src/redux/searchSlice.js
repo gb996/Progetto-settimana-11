@@ -5,6 +5,7 @@ import { fetchSongs } from '../api/deezer';
 export const searchSongs = createAsyncThunk('search/searchSongs', (query, { signal }) => fetchSongs(query, signal));
 
 const initialState = {
+	query: '',
 	songs: [],
 	isLoading: false,
 	fetchError: null,
@@ -16,7 +17,9 @@ const searchSlice = createSlice({
 	reducers: {},
 	extraReducers: (builder) => {
 		builder
-			.addCase(searchSongs.pending, (state) => {
+			// action.meta.arg è il testo cercato: lo teniamo per il link "Risultati di ricerca"
+			.addCase(searchSongs.pending, (state, action) => {
+				state.query = action.meta.arg;
 				state.songs = [];
 				state.isLoading = true;
 				state.fetchError = null;

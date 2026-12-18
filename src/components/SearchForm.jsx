@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Button, Form, InputGroup } from 'react-bootstrap';
 import { useNavigate } from 'react-router';
 import { FaSearch } from 'react-icons/fa';
@@ -6,6 +6,8 @@ import { FaSearch } from 'react-icons/fa';
 const SearchForm = () => {
 	const [text, setText] = useState('');
 	const navigate = useNavigate();
+	// Il form compare sia nella sidebar sia nella barra in alto: ogni copia ha un id diverso
+	const inputId = useId();
 
 	const handleSubmit = (event) => {
 		event.preventDefault();
@@ -17,10 +19,10 @@ const SearchForm = () => {
 
 	return (
 		<Form onSubmit={handleSubmit}>
-			<Form.Label htmlFor='search' className='fw-bold'>Cerca</Form.Label>
+			<Form.Label htmlFor={inputId} className='fw-bold'>Cerca</Form.Label>
 			<InputGroup>
 				<Form.Control
-					id='search'
+					id={inputId}
 					type='search'
 					placeholder='Artisti, brani...'
 					value={text}

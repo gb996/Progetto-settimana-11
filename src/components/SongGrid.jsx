@@ -4,9 +4,10 @@ import SongCard from './SongCard';
 const SongGrid = ({ songs }) => {
 	return (
 		<Row xs={2} sm={3} lg={4} xxl={6} className='g-3'>
-			{songs.map((song) => (
+			{/* Ogni card riceve tutta la lista e la sua posizione: servono per la coda del player */}
+			{songs.map((song, index) => (
 				<Col key={song.id}>
-					<SongCard song={song} />
+					<SongCard songs={songs} index={index} />
 				</Col>
 			))}
 		</Row>

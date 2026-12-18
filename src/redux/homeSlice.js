@@ -1,9 +1,16 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { fetchSongs } from '../api/deezer';
+import { pickRandomSongs } from '../utils/songs';
 
-export const fetchHomeSection = createAsyncThunk('home/fetchHomeSection', (query, { signal }) => fetchSongs(query, signal));
+const SONGS_PER_SECTION = 6;
 
-// Una voce per sezione, con la query come chiave: { queen: { songs, isLoading, fetchError } }
+// Il sorteggio sta nel thunk e non nel reducer: un reducer deve essere puro, Math.random no
+export const fetchHomeSection = createAsyncThunk('home/fetchHomeSection', async (query, { signal }) => {
+	const songs = await fetchSongs(query, signal);
+	return pickRandomSongs(songs, SONGS_PER_SECTION);
+});
+
+// Una voce per sezione, con la query come chiave: { rock: { songs, isLoading, fetchError } }
 const initialState = {};
 
 const homeSlice = createSlice({

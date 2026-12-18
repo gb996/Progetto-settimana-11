@@ -1,0 +1,164 @@
+/*
+ * Palette "Modern Midnight", in versione scura e chiara.
+ * Ogni tema definisce i suoi colori (--app-...); sotto, le variabili di Bootstrap
+ * li riprendono, così le classi già usate nei componenti (bg-body, bg-body-tertiary,
+ * text-success, text-secondary...) cambiano colore da sole.
+ */
+
+/* Tema scuro */
+[data-bs-theme='dark'] {
+	--app-bg: #0a0e1a;
+	--app-bg-rgb: 10, 14, 26;
+	--app-surface: #13182b;
+	--app-surface-rgb: 19, 24, 43;
+	--app-border: #232b48;
+	--app-accent: #00e676;
+	--app-accent-rgb: 0, 230, 118;
+	--app-accent-2: #00f2fe;
+	--app-accent-2-rgb: 0, 242, 254;
+	--app-text: #ffffff;
+	--app-text-2: #94a3b8;
+	--app-text-2-rgb: 148, 163, 184;
+	/* Testo sopra i pulsanti verdi */
+	--app-on-accent: #0a0e1a;
+	/* Voci del menu: grigie, bianca quella della pagina aperta */
+	--app-nav: var(--app-text-2);
+	--app-nav-active: var(--app-text);
+}
+
+/* Tema chiaro */
+[data-bs-theme='light'] {
+	--app-bg: #f8fafc;
+	--app-bg-rgb: 248, 250, 252;
+	--app-surface: #ffffff;
+	--app-surface-rgb: 255, 255, 255;
+	--app-border: #e2e8f0;
+	--app-accent: #00c853;
+	--app-accent-rgb: 0, 200, 83;
+	--app-accent-2: #0099cc;
+	--app-accent-2-rgb: 0, 153, 204;
+	--app-text: #0f172a;
+	--app-text-2: #64748b;
+	--app-text-2-rgb: 100, 116, 139;
+	--app-on-accent: #0f172a;
+	/* Voci del menu: scure, verde quella della pagina aperta */
+	--app-nav: var(--app-text);
+	--app-nav-active: var(--app-accent);
+}
+
+/* Variabili di Bootstrap, uguali per i due temi: cambiano i valori --app-... qui sopra */
+[data-bs-theme] {
+	/* Sfondi: bg-body è la pagina, bg-body-tertiary e bg-body-secondary pannelli e card */
+	--bs-body-bg: var(--app-bg);
+	--bs-body-bg-rgb: var(--app-bg-rgb);
+	--bs-tertiary-bg: var(--app-surface);
+	--bs-tertiary-bg-rgb: var(--app-surface-rgb);
+	--bs-secondary-bg: var(--app-surface);
+	--bs-secondary-bg-rgb: var(--app-surface-rgb);
+
+	--bs-border-color: var(--app-border);
+
+	/* Testi: text-secondary e link-secondary usano --bs-secondary-rgb */
+	--bs-body-color: var(--app-text);
+	--bs-emphasis-color: var(--app-text);
+	--bs-secondary-color: var(--app-text-2);
+	--bs-secondary-rgb: var(--app-text-2-rgb);
+
+	/* Accenti: text-success e bg-success (badge) usano --bs-success-rgb, lo spinner text-info */
+	--bs-success-rgb: var(--app-accent-rgb);
+	--bs-info-rgb: var(--app-accent-2-rgb);
+}
+
+/* I pulsanti di Bootstrap hanno i colori scritti nelle loro variabili: vanno sovrascritti a parte */
+.btn-success {
+	--bs-btn-color: var(--app-on-accent);
+	--bs-btn-bg: var(--app-accent);
+	--bs-btn-border-color: var(--app-accent);
+	--bs-btn-hover-color: var(--app-on-accent);
+	--bs-btn-hover-bg: var(--app-accent-2);
+	--bs-btn-hover-border-color: var(--app-accent-2);
+	--bs-btn-active-color: var(--app-on-accent);
+	--bs-btn-active-bg: var(--app-accent-2);
+	--bs-btn-active-border-color: var(--app-accent-2);
+	--bs-btn-disabled-color: var(--app-on-accent);
+	--bs-btn-disabled-bg: var(--app-accent);
+	--bs-btn-disabled-border-color: var(--app-accent);
+}
+
+/* Voci di navigazione: colore del tema, ciano al passaggio del mouse, evidenziata la pagina aperta */
+.nav-link {
+	color: var(--app-nav);
+}
+
+.nav-link:hover {
+	color: var(--app-accent-2);
+}
+
+.nav-link.active {
+	color: var(--app-nav-active);
+}
+
+/* Campo di ricerca attivo con il bordo verde invece che blu */
+.form-control:focus,
+.form-select:focus {
+	border-color: var(--app-accent);
+	box-shadow: 0 0 0 0.25rem rgba(var(--app-accent-rgb), 0.25);
+}
+
+/* Slider del player (avanzamento e volume): pallino verde */
+.form-range::-webkit-slider-thumb {
+	background-color: var(--app-accent);
+}
+
+.form-range::-moz-range-thumb {
+	background-color: var(--app-accent);
+}
+
+/* Due regole separate: un selettore che il browser non conosce annullerebbe tutta la regola */
+.form-range::-webkit-slider-runnable-track {
+	background-color: var(--app-border);
+}
+
+.form-range::-moz-range-track {
+	background-color: var(--app-border);
+}
+
+/* Card con il bordo ciano al passaggio del mouse */
+.card:hover {
+	border-color: var(--app-accent-2);
+}
+
+/* Card "È Natale": rosso e verde natalizi, uguali nei due temi, con testo sempre bianco */
+.christmas-card {
+	background: linear-gradient(135deg, #b3122e 0%, #7a0c1f 55%, #0f5132 100%);
+	color: #ffffff;
+}
+
+.christmas-song {
+	background: transparent;
+	border: 0;
+	color: inherit;
+}
+
+.christmas-song:hover,
+.christmas-song:focus-visible {
+	background: rgba(255, 255, 255, 0.15);
+}
+
+/* Il pulsante "riproduci tutto" della card: bianco sul rosso */
+.christmas-play.btn-success {
+	--bs-btn-color: #b3122e;
+	--bs-btn-bg: #ffffff;
+	--bs-btn-border-color: #ffffff;
+	--bs-btn-hover-color: #ffffff;
+	--bs-btn-hover-bg: #0f5132;
+	--bs-btn-hover-border-color: #ffffff;
+	--bs-btn-active-color: #ffffff;
+	--bs-btn-active-bg: #0f5132;
+	--bs-btn-active-border-color: #ffffff;
+}
+
+/* Card "Scopri nuova musica": nel tema chiaro il bianco si confonde con lo sfondo, serve un bordo */
+[data-bs-theme='light'] .discover-card {
+	border: 1px solid var(--app-border);
+}

@@ -1,6 +1,6 @@
-// Le sezioni della Home: query è il testo cercato, title il titolo mostrato
+// Le sezioni della Home: query è il genere cercato, title il titolo mostrato
 export const HOME_SECTIONS = [
-	{ query: 'queen', title: 'Rock classico' },
-	{ query: 'dua lipa', title: 'Pop' },
-	{ query: 'eminem', title: 'Hip hop' },
+	{ query: 'rock', title: 'Rock' },
+	{ query: 'pop', title: 'Pop' },
+	{ query: 'hip hop', title: 'Hip hop' },
 ];

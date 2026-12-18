@@ -18,11 +18,14 @@ const likedSlice = createSlice({
 				state.songs.splice(index, 1);
 			}
 		},
+		clearLiked: (state) => {
+			state.songs = [];
+		},
 	},
 });
 
 export const selectLikedSongs = (state) => state.liked.songs;
 export const selectIsLiked = (state, songId) => state.liked.songs.some((song) => song.id === songId);
 
-export const { toggleLiked } = likedSlice.actions;
+export const { toggleLiked, clearLiked } = likedSlice.actions;
 export default likedSlice.reducer;

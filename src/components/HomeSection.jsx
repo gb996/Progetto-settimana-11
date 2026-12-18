@@ -3,13 +3,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { fetchHomeSection, selectHomeSection } from '../redux/homeSlice';
 import SongsSection from './SongsSection';
 
-// Nella Home mostriamo solo i primi brani di ogni sezione
-const SONGS_PER_SECTION = 6;
-
 const HomeSection = ({ title, query }) => {
 	const section = useSelector((state) => selectHomeSection(state, query));
 	const dispatch = useDispatch();
 
+	// A ogni visita della Home la sezione si ricarica e i brani sorteggiati cambiano
 	useEffect(() => {
 		const promise = dispatch(fetchHomeSection(query));
 		return () => promise.abort();
@@ -23,7 +21,7 @@ const HomeSection = ({ title, query }) => {
 	return (
 		<SongsSection
 			title={title}
-			songs={section.songs.slice(0, SONGS_PER_SECTION)}
+			songs={section.songs}
 			isLoading={section.isLoading}
 			fetchError={section.fetchError}
 			emptyMessage='Nessun brano in questa sezione.'
